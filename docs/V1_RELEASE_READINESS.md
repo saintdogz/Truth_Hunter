@@ -47,8 +47,7 @@ Acceptance gate:
 - Add bounded request limits for claim creation, OCR, confirmation, and reports.
 - Add a privacy-conscious bot challenge such as Turnstile to the expensive entry
   point, with test-mode support.
-- Return localized `429`/challenge errors without consuming investigation credit
-  or provider capacity.
+- Return localized `429`/challenge errors without consuming provider capacity.
 - Document behavior when the limiter store is unavailable.
 
 ### 3. Privacy Policy and Terms of Service
@@ -84,7 +83,7 @@ Acceptance gate:
 
 **Gate completed 2026-08-30 for the documented single-server architecture.** On
 startup, work owned by the previous process is moved to an explicit interrupted
-terminal state without consuming a credit. Completed snapshots are idempotent
+terminal state without a usage penalty. Completed snapshots are idempotent
 and cannot be overwritten by a duplicate completion call. Recovery behavior is
 covered by integration tests.
 

@@ -92,10 +92,6 @@ complete:
     (initial SearXNG, adaptive SearXNG, and Brave fallback) rather than once
     across the entire investigation. A unified total budget is a pre-1.0 cost
     and latency hardening item.
--   The Discord failure notification still uses legacy “credit not consumed”
-    wording even though the product is free and has no credit system. Replace
-    this with neutral “no provider capacity charged after failure” wording or
-    omit the line before stable 1.0.
 
 ------------------------------------------------------------------------
 
@@ -205,7 +201,7 @@ Store:
 
 The MVP does not open or analyze user-submitted web or social-media links.
 Detect an `http://`, `https://`, or `www.` URL deterministically before abuse
-quota accounting, AI interpretation, evidence search, or credit consumption.
+quota accounting, AI interpretation, or evidence search.
 Reject it with localized guidance asking the user to paste the specific factual
 claim or upload a screenshot containing the claim. Apply the same guard to a
 claim edited on the confirmation screen so a URL cannot enter the investigation
