@@ -27,6 +27,8 @@ currently a public beta, so behavior and interfaces may change before version 1.
 
 ### Fixed
 
+- Remove leftover investigation-credit wording from Discord failure notifications
+  and release notes, and drop unused locked-evidence UI remnants.
 - Repair corrupted README punctuation, malformed developer-guide Markdown, and invalid
   Dependabot YAML introduced by repository-maintenance automation.
 - Make the language switch on a rejected claim submission return to the homepage

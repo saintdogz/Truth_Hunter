@@ -110,7 +110,6 @@ small { color: var(--muted); }
 .balance-card,
 .argument-card,
 .metadata-card,
-.locked-card,
 .evidence-section {
   border: 1px solid var(--line);
   border-top: 5px solid var(--ink);
@@ -479,7 +478,6 @@ html[data-theme="dark"] .page-card,
 html[data-theme="dark"] .balance-card,
 html[data-theme="dark"] .argument-card,
 html[data-theme="dark"] .metadata-card,
-html[data-theme="dark"] .locked-card,
 html[data-theme="dark"] .evidence-section,
 html[data-theme="dark"] .vision-panel,
 html[data-theme="dark"] .verdict-card,

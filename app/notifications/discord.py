@@ -85,7 +85,6 @@ class DiscordNotifier:
         await self._send(
             "❌ **Investigation failed**\n"
             f"`ID:` `{str(investigation_id)[:8]}` · `Stage:` **{status}**\n"
-            "`Credit:` not consumed\n"
             f"`Claim excerpt (sanitized):`\n> {sanitize_claim(claim)}"
         )
 

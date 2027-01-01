@@ -59,6 +59,26 @@ async def test_submitted_notification_contains_only_sanitized_excerpt() -> None:
 
 
 @pytest.mark.anyio
+async def test_failed_notification_omits_legacy_credit_wording() -> None:
+    payloads: list[dict[str, str]] = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        payloads.append(__import__("json").loads(request.content))
+        return httpx.Response(204)
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    notifier = DiscordNotifier(discord_settings(), client=client)
+
+    await notifier.failed(uuid4(), "A claim", status="SEARCH_FAILED")
+    await client.aclose()
+
+    assert len(payloads) == 1
+    assert "Investigation failed" in payloads[0]["content"]
+    assert "Credit" not in payloads[0]["content"]
+    assert "credit" not in payloads[0]["content"].lower()
+
+
+@pytest.mark.anyio
 async def test_disabled_notification_does_not_call_webhook() -> None:
     calls = 0
 
